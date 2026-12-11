@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="id" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JIM Survey Mapping</title><meta name="theme-color" content="#1d2a24">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="style.css"><style id="pg">@page{size:A4 landscape;margin:8mm}</style>
+</head><body>
+<header><span class="brand">JIM Survey Mapping</span><span id="lic"></span></header>
+<div id="map"></div>
+<div id="coord">Gerakkan peta untuk melihat koordinat</div>
+<nav>
+<button onclick="locate()"><b>📍</b>GPS</button>
+<button onclick="importP()"><b>📂</b>Import</button>
+<button onclick="showMaps()"><b>🗺️</b>My Maps</button>
+<button onclick="dm()"><b>📋</b>Data</button>
+<button onclick="exportP()"><b>💾</b>Export</button>
+<button onclick="survey()" id="svB"><b>🚶</b>Survey</button>
+<button onclick="stakeP()"><b>🎯</b>Stake Out</button>
+<button onclick="calc()"><b>🧮</b>Konversi</button>
+<button onclick="fullS()"><b>⛶</b>Layar</button>
+<button onclick="settings()"><b>⚙️</b>Atur</button>
+<button onclick="about()"><b>ℹ️</b>Tentang</button>
+</nav>
+<footer><b>Create by JIM</b><small>JIM Survey Mapping v1.0 - Survey &amp; Pemetaan Lapangan</small></footer>
+<div id="panel" class="hidden"><div class="ph"><b id="pt"></b><button onclick="closeP()">✕</button></div><div id="pc"></div></div>
+<div id="hud"></div><div id="toast" class="hidden"></div>
+<div id="licScr" class="hidden"><div class="lcard"><div class="logo">JIM</div><h2>Aktivasi Lisensi JIM</h2>
+<input id="lo" placeholder="Nama pemilik lisensi"><input id="lk" placeholder="JIM-XXXX-XXXX-XXXX">
+<button class="btn" onclick="activate()">Aktifkan Full License</button>
+<button class="btn alt" id="trialBtn" onclick="startTrial()">Mulai Trial 7 Hari</button><p id="lm"></p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/shpjs@4.0.4/dist/shp.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mapbox/togeojson@0.16.0/togeojson.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="app.js"></script>
+</body></html>
